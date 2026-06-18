@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Define a codificação de caracteres para UTF-8 -->
+    <meta charset="UTF-8">
+
+    <!-- Faz o site se adaptar a dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título exibido na aba do navegador -->
+    <title>Contato - Lucas Martins</title>
+
+    <!-- Importa o arquivo de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Link para voltar à página inicial -->
+    <a href="index.html" class="voltar">← Voltar</a>
+
+    <!-- Container principal da página -->
+    <div class="container">
+
+        <!-- Foto do usuário -->
+        <img src="img/foto.jpeg" alt="Lucas Martins" class="foto">
+
+        <!-- Título da página -->
+        <h1>Contato</h1>
+
+        <!-- Card que contém o formulário -->
+        <div class="card">
+
+            <!-- Formulário de contato -->
+            <form id="formContato">
+
+                <!-- Campo para o nome -->
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" placeholder="Digite seu nome">
+
+                <!-- Campo para o e-mail -->
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="Digite seu e-mail">
+
+                <!-- Campo para a mensagem -->
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" rows="5" placeholder="Digite sua mensagem"></textarea>
+
+                <!-- Botão para enviar o formulário -->
+                <button type="submit">Enviar Mensagem</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Adiciona um evento ao formulário quando ele for enviado
+        document.getElementById("formContato").addEventListener("submit", function(event){
+
+            // Impede o recarregamento automático da página
+            event.preventDefault();
+
+            // Obtém os valores digitados e remove espaços extras
+            let nome = document.getElementById("nome").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let mensagem = document.getElementById("mensagem").value.trim();
+
+            // Expressão regular para validar formato de e-mail
+            let emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Verifica se algum campo está vazio
+            if(nome === "" || email === "" || mensagem === ""){
+                alert("Preencha todos os campos.");
+                return; // Encerra a execução
+            }
+
+            // Verifica se o e-mail possui formato válido
+            if(!emailValido.test(email)){
+                alert("Digite um e-mail válido.");
+                return; // Encerra a execução
+            }
+
+            // Exibe mensagem de sucesso
+            alert("Mensagem enviada com sucesso!");
+
+            // Limpa todos os campos do formulário
+            document.getElementById("formContato").reset();
+
+        });
+
+    </script>
+
+</body>
+</html>

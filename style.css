@@ -1,0 +1,269 @@
+/* Remove margens e espaçamentos padrão dos elementos */
+*{
+    margin:0;
+    padding:0;
+
+    /* Faz com que padding e bordas sejam incluídos no tamanho total */
+    box-sizing:border-box;
+
+    /* Define a fonte padrão do site */
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Estilização geral da página */
+body{
+    /* Altura mínima ocupando toda a tela */
+    min-height:100vh;
+
+    /* Fundo com gradiente azul escuro */
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+
+    /* Centraliza o conteúdo horizontalmente */
+    display:flex;
+    justify-content:center;
+
+    /* Centraliza o conteúdo verticalmente */
+    align-items:center;
+
+    /* Espaçamento interno da página */
+    padding:20px;
+}
+
+/* Container principal */
+.container{
+    width:100%;
+
+    /* Largura máxima do conteúdo */
+    max-width:700px;
+
+    /* Centraliza os textos */
+    text-align:center;
+}
+
+/* Estilo da foto de perfil */
+.foto{
+    width:200px;
+    height:200px;
+
+    /* Deixa a imagem circular */
+    border-radius:50%;
+
+    /* Ajusta a imagem sem distorcer */
+    object-fit:cover;
+
+    /* Borda azul ao redor da foto */
+    border:5px solid #3b82f6;
+
+    /* Sombra luminosa */
+    box-shadow:0 0 30px rgba(59,130,246,.5);
+
+    margin-bottom:20px;
+}
+
+/* Título principal */
+h1{
+    color:white;
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+/* Texto de descrição */
+.descricao{
+    color:#cbd5e1;
+    margin-bottom:30px;
+    font-size:1rem;
+}
+
+/* Área dos links de navegação */
+.links{
+    display:flex;
+
+    /* Organiza os links em coluna */
+    flex-direction:column;
+
+    gap:15px;
+}
+
+/* Estilo dos links */
+.links a{
+    text-decoration:none;
+    background:white;
+    color:#0f172a;
+    padding:18px;
+    border-radius:15px;
+    font-weight:bold;
+
+    /* Animações suaves */
+    transition:.3s;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* Efeito ao passar o mouse sobre os links */
+.links a:hover{
+    background:#3b82f6;
+    color:white;
+
+    /* Move levemente para cima */
+    transform:translateY(-3px);
+}
+
+/* Cartões de conteúdo */
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+
+    /* Alinha texto à esquerda */
+    text-align:left;
+
+    margin-bottom:30px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+/* Parágrafos dentro dos cartões */
+.card p{
+    color:#334155;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+/* Destaques em negrito */
+.card strong{
+    color:#0f172a;
+    font-size:1.05rem;
+}
+
+/* Botão de voltar */
+.voltar{
+    position:fixed;
+    top:20px;
+    left:20px;
+
+    text-decoration:none;
+    background:#3b82f6;
+    color:white;
+
+    padding:12px 20px;
+    border-radius:10px;
+
+    font-weight:bold;
+
+    transition:0.3s;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* Efeito ao passar o mouse no botão voltar */
+.voltar:hover{
+    background:#2563eb;
+}
+
+/* Rodapé */
+footer{
+    margin-top:30px;
+    color:#94a3b8;
+    font-size:.9rem;
+}
+
+/* Ajustes para telas menores */
+@media(max-width:768px){
+
+    /* Container ocupa mais espaço da tela */
+    .container{
+        max-width:95%;
+    }
+
+    /* Reduz tamanho da foto */
+    .foto{
+        width:170px;
+        height:170px;
+    }
+
+    /* Reduz tamanho do título */
+    h1{
+        font-size:1.7rem;
+    }
+
+    /* Reduz espaçamento interno do card */
+    .card{
+        padding:20px;
+    }
+
+    /* Ajusta tamanho dos links */
+    .links a{
+        padding:16px;
+        font-size:1rem;
+    }
+}
+
+/* Formulário */
+form{
+    display:flex;
+
+    /* Organiza os campos em coluna */
+    flex-direction:column;
+}
+
+/* Rótulos dos campos */
+label{
+    color:#0f172a;
+    font-weight:bold;
+
+    margin-bottom:8px;
+    margin-top:15px;
+}
+
+/* Campos de entrada e área de texto */
+input,
+textarea{
+    padding:12px;
+
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+
+    font-size:1rem;
+}
+
+/* Configuração da área de mensagem */
+textarea{
+    /* Impede redimensionamento manual */
+    resize:none;
+}
+
+/* Botão de envio */
+button{
+    margin-top:20px;
+    padding:15px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#3b82f6;
+    color:white;
+
+    font-size:1rem;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+/* Efeito ao passar o mouse no botão */
+button:hover{
+    background:#2563eb;
+}
+
+/* Links dentro dos cartões */
+.card a{
+    color:#2563eb;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+/* Efeito ao passar o mouse nos links dos cartões */
+.card a:hover{
+    text-decoration:underline;
+}
